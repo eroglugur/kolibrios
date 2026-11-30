@@ -273,6 +273,27 @@ uni2ansi_char:
 
 ansi2uni_char:
 ; convert ANSI character in al to UNICODE character in ax, using cp866 encoding
+if lang eq tr_TR
+; Kolibri 2.0 tr build: the ANSI high half is CP857, translated through
+; a lookup table - fontUni already has all the Turkish glyphs (they all
+; sit below codepoint 1419), so only the byte->codepoint mapping
+; differs from the cp866 arithmetic below.
+        movzx   eax, al
+        cmp     al, 0x80
+        jae     .tr_hi
+        cmp     al, 20
+        jnz     .tr_ret
+        mov     al, 0xB6
+.tr_ret:
+        ret
+.tr_hi:
+        movzx   eax, word [eax*2 + cp857_uni-0x100]
+        test    ax, ax
+        jnz     @f
+        mov     al, '_'
+@@:
+        ret
+else
         movzx   eax, al
         cmp     al, 0x80
         jb      @f      ; 0x00-0x7F - trivial map
@@ -306,6 +327,11 @@ ansi2uni_char:
 .unk:
         mov     al, '_'
         ret
+end if
+
+if lang eq tr_TR
+include 'gui/ansi_cp857.inc'
+end if
 
 cp866toUTF8_string:
 ;   in:

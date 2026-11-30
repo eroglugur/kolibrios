@@ -875,6 +875,8 @@ font1:
   file 'gui/char_sp.mt'
   else if lang eq et_EE
   file 'gui/char_et.mt'
+  else if lang eq tr_TR
+  file 'gui/char_tr.mt'
   else
   file 'gui/char.mt'
   end if

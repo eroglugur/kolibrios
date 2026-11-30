@@ -221,6 +221,8 @@ else if lang eq es_ES   ; Spanish
   SYSLANG = 10
 else if lang eq ca_ES   ; Catalan
   SYSLANG = 11
+else if lang eq tr_TR   ; Turkish (Kolibri 2.0 own-use build)
+  SYSLANG = 12
 else
   display 'unsupported language specified',13,10
 end if
