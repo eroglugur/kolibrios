@@ -40,10 +40,11 @@ flagTextSm	db 'EnFiDeRuFrEtUaItBeTr'
 flagTextBg	db 'ENFIDERUFRETUAITBETR'
 
 lsz m_text,\
-  ru_RU, "å•≠Ó",\
+  ru_RU, "å•",\
   en_US, "Menu",\
   et_EE, "MEN‹‹",\
-  es_ES, "Menu"
+  es_ES, "Menu",\
+  tr_TR, <'Men',81h>
 
 bootparam_printscreen	db 'DIRECT',0
 type_lang	db 0
