@@ -144,7 +144,9 @@ else
     db '/sys/File Managers/opendial',0
 end if
 communication_area_default_pach:
-	db '/sys',0
+; Kolibri 2.0: user text files live in the persistent DOCUMENTS
+; folder of the system directory, not in the volatile RAM disk.
+	db '/sys/DOCUMENTS',0
 
 Filter:
 dd	Filter.end - Filter
