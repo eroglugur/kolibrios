@@ -155,12 +155,22 @@ int main(int argc, char **argv)
         strcpy(CMD, cmdline);
     }
 
+    if (cmdline[0] != '\0') {
+        // one-shot mode: the command came from the arguments, run it
+        // and exit instead of dropping into the interactive prompt
+        // (a shell started with a command used to hang in the prompt
+        // forever, breaking scripted/AUTORUN chains)
+        command_execute();
+        con_exit(0);
+        kol_exit();
+    }
+
     command_execute();
 
     for (;;) {
-        //printf("\033[32;1m"); 
+        //printf("\033[32;1m");
         printf ("# ");
-        //printf("\033[0m"); 
+        //printf("\033[0m");
         command_get();
         command_execute();
     }
