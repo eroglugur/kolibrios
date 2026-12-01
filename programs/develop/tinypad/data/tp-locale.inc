@@ -2,6 +2,7 @@
 sz htext,'TINYPAD ',APP_VERSION
 
 ; Language support for locales: ru_RU (CP866), en_US, it_IT, et_EE, es_ES.
+; tr_TR (CP857, rendered by the tr_TR kernel build).
 
 menubar_res main_menu,\
   ru_RU,'î†©´'	,mm.File    ,onshow.file   ,\
@@ -37,7 +38,14 @@ menubar_res main_menu,\
   es_ES,'Buscar'	,mm.Search  ,onshow.search ,\
   es_ES,'Ejecutar'	,mm.Run     ,onshow.run    ,\
   es_ES,'CodificaciÛn',mm.Encoding,onshow.recode,\
-  es_ES,'Opciones'	,mm.Options ,onshow.options
+  es_ES,'Opciones'	,mm.Options ,onshow.options,\
+\
+  tr_TR,'Dosya'	,mm.File    ,onshow.file   ,\
+  tr_TR,'DÅzenle'	,mm.Edit    ,onshow.edit   ,\
+  tr_TR,'Ara'	,mm.Search  ,onshow.search ,\
+  tr_TR,'Äalçütçr'	,mm.Run     ,onshow.run    ,\
+  tr_TR,'Kodlama'	,mm.Encoding,onshow.recode ,\
+  tr_TR,'Seáenekler'	,mm.Options ,onshow.options
 
 popup_res mm.File,\
   ru_RU,'çÆ¢Î©'	 ,'Ctrl+N'	,New	,\
@@ -83,7 +91,16 @@ popup_res mm.File,\
   es_ES,'-','',,\
   es_ES,'Cerrar'	,'Ctrl+F4',Close,\
   es_ES,'-','',,\
-  es_ES,'Salir'	,'Alt+X'  ,Exit
+  es_ES,'Salir'	,'Alt+X'  ,Exit,\
+\
+  tr_TR,'Yeni'	,'Ctrl+N'	,New	,\
+  tr_TR,'Aá...'	,'Ctrl+O'	,Open	,\
+  tr_TR,'Kaydet'	,'Ctrl+S'	,Save	,\
+  tr_TR,'Farklç kaydet...','Ctrl+Shift+S',SaveAs,\
+  tr_TR,'-','',,\
+  tr_TR,'Kapat'	,'Ctrl+F4'	,Close	,\
+  tr_TR,'-','',,\
+  tr_TR,'Äçkçü'	,'Alt+X'	,Exit	
 
 popup_res mm.Edit,\
   ru_RU,'ÇÎ‡•ß†‚Ï'		,'Ctrl+X',Cut	,\
@@ -119,7 +136,14 @@ popup_res mm.Edit,\
   es_ES,'Pegar'	,'Ctrl+V',Insert,\
   es_ES,'Eliminar'	,''	 ,Delete,\
   es_ES,'-','',,\
-  es_ES,'Seleccionar todo','Ctrl+A',SelAll
+  es_ES,'Seleccionar todo','Ctrl+A',SelAll,\
+\
+  tr_TR,'Kes'	,'Ctrl+X',Cut	,\
+  tr_TR,'Kopyala'	,'Ctrl+C',Copy	,\
+  tr_TR,'Yapçütçr'	,'Ctrl+V',Insert,\
+  tr_TR,'Sil'		,'' ,Delete,\
+  tr_TR,'-','',,\
+  tr_TR,'TÅmÅnÅ seá','Ctrl+A',SelAll,
 
 popup_res mm.Search,\
   ru_RU,'è•‡•©‚®...' ,'Ctrl+G',Position,\
@@ -150,7 +174,13 @@ popup_res mm.Search,\
   es_ES,'-','',,\
   es_ES,'Buscar...'    ,'Ctrl+F',Find    ,\
   es_ES,'Buscar siguiente','F3' ,FindNext,\
-  es_ES,'Reemplazar...','Ctrl+H',Replace
+  es_ES,'Reemplazar...','Ctrl+H',Replace,\
+\
+  tr_TR,'Konum...'	,'Ctrl+G',Position,\
+  tr_TR,'-','',,\
+  tr_TR,'Bul...'		,'Ctrl+F',Find	,\
+  tr_TR,'Sonrakini bul','F3'	,FindNext,\
+  tr_TR,'Deßiütir...'	,'Ctrl+H',Replace,
 
 popup_res mm.Run,\
   ru_RU,'á†Ø„·‚®‚Ï'	,'F9'	  ,Run     ,\
@@ -186,7 +216,14 @@ popup_res mm.Run,\
   es_ES,'Compilar'		,'Ctrl+F9',Compile ,\
   es_ES,'-','',,\
   es_ES,'DepuraciÛn'	,''	  ,DbgBoard,\
-  es_ES,'Funciones del sistema'   ,'',SysFuncs
+  es_ES,'Funciones del sistema'   ,'',SysFuncs,\
+\
+  tr_TR,'Äalçütçr'		,'F9'	  ,Run	 ,\
+  tr_TR,'Hata ayçklayçcçda áalçütçr','F10',Debug,\
+  tr_TR,'Derle'		,'Ctrl+F9',Compile ,\
+  tr_TR,'-','',,\
+  tr_TR,'Hata panosu'	,'' ,DbgBoard,\
+  tr_TR,'Sistem iülevleri'	,'' ,SysFuncs,
 
 popup_res mm.Encoding,\
   @!,<'CP866  ',0x1A,' CP1251'>,'',CP866.CP1251,\
@@ -252,56 +289,74 @@ popup_res mm.Options,\
   es_ES,'IdentaciÛn autom·tica'	,'',AutoIndents	,\
   es_ES,'Llenado Ûptimo al guardar','',OptimalFill	,\
   es_ES,'-','',,\
-  es_ES,'Apariencia...'		,'',Appearance
+  es_ES,'Apariencia...'		,'',Appearance,\
+\
+  tr_TR,'Yakçnlaütçr'	,'Ctrl +',ZoomIn	,\
+  tr_TR,'Uzaklaütçr'	,'Ctrl -',ZoomOut	,\
+  tr_TR,'-','',,\
+  tr_TR,'Satçr numaralarç'	,'',LineNumbers,\
+  tr_TR,'GÅvenli seáim'		,'',SecureSel	,\
+  tr_TR,'Otomatik parantezler','' ,AutoBrackets,\
+  tr_TR,'Otomatik girinti'	,'',AutoIndents,\
+  tr_TR,'En iyi doldurma'	,'',OptimalFill,\
+  tr_TR,'-','',,\
+  tr_TR,'GîrÅnÅm...'		,'',Appearance,
 
 lsz s_defname,\
   ru_RU,<'Å•ßÎ¨Ô≠≠Î©',0>,\
   en_US,<'Untitled',0>,\
   it_IT,<'Senza titolo',0>,\
   et_EE,<'Nimetu',0>,\
-  es_ES,<'Sin tÌtulo',0>
+  es_ES,<'Sin tÌtulo',0>,\
+  tr_TR,<'Adsçz',0>
 
 lsz s_modified,\
   ru_RU,'àß¨•≠•≠Æ',\
   en_US,'Modified',\
   it_IT,'Modificato',\
   et_EE,'Muudetud',\
-  es_ES,'Modificado'
+  es_ES,'Modificado',\
+  tr_TR,'Deßiüti'
 
 lsz s_2filename,\
   ru_RU,'à¨Ô ‰†©´†:',\
   en_US,'Filename:',\
   en_US,'Nome del file:',\
   et_EE,'Faili nimi:',\
-  es_ES,'Nombre de archivo:'
+  es_ES,'Nombre de archivo:',\
+  tr_TR,'Dosya adç:'
 
 lsz s_2open,\
   ru_RU,'é‚™‡Î‚Ï',\
   en_US,'Open',\
   it_IT,'Aperto',\
   et_EE,'Ava',\
-  es_ES,'Abrir'
+  es_ES,'Abrir',\
+  tr_TR,'Aá'
 
 lsz s_2save,\
   ru_RU,'ëÆÂ‡†≠®‚Ï',\
   en_US,'Save',\
   it_IT,'Salva',\
   et_EE,'Salvesta',\
-  es_ES,'Guardar'
+  es_ES,'Guardar',\
+  tr_TR,'Kaydet'
 
 lsz s_2save_no,\
   ru_RU,'ç•‚',\
   en_US,'No',\
   it_IT,'No',\
   et_EE,'Ei',\
-  es_ES,'No'
+  es_ES,'No',\
+  tr_TR,'Hayçr'
 
 lsz s_2find,\
   ru_RU,'ç†©‚®',\
   en_US,'Find',\
   it_IT,'Trova',\
   et_EE,'Leia',\
-  es_ES,'Buscar'
+  es_ES,'Buscar',\
+  tr_TR,'Bul'
 db ':'
 
 lsz s_2replace,\
@@ -309,7 +364,8 @@ lsz s_2replace,\
   en_US,'Replace',\
   it_IT,'Sostituire',\
   et_EE,'Asenda',\
-  es_ES,'Reemplazar'
+  es_ES,'Reemplazar',\
+  tr_TR,'Deßiütir'
 db ':'
 
 lsz s_2cancel,\
@@ -317,56 +373,64 @@ lsz s_2cancel,\
   en_US,'Cancel',\
   it_IT,'Annulla',\
   et_EE,'T¸hista',\
-  es_ES,'Cancelar'
+  es_ES,'Cancelar',\
+  tr_TR,'òptal'
 
 lsz s_color,\
   ru_RU,'ñ¢•‚: 0x',\
   en_US,'Color: 0x',\
   it_IT,'Colore: 0x',\
   et_EE,'V‰rv: 0x',\
-  es_ES,'Color: 0x'
+  es_ES,'Color: 0x',\
+  tr_TR,'Renk: 0x'
 
 lsz s_tabpos,\
   ru_RU,'ê†·ØÆ´Æ¶•≠®• ß†™´†§Æ™',\
   en_US,'Tabs placement',\
   it_IT,'Posizionamento delle schede',\
   et_EE,'Saki asetus',\
-  es_ES,'Lugar de tabulador'
+  es_ES,'Lugar de tabulador',\
+  tr_TR,'Sekme konumu'
 
 lsz s_enter_filename,\
   ru_RU,<'Ç¢•§®‚• ®¨Ô ‰†©´†',0>,\
   en_US,<'Enter filename',0>,\
   it_IT,<'Inserisci il nome del file',0>,\
   et_EE,<'Sisesta faili nimi',0>,\
-  es_ES,<'Ingresa el nombre del archivo',0>
+  es_ES,<'Ingresa el nombre del archivo',0>,\
+  tr_TR,<'Dosya adçnç girin',0>
 
 lsz s_ask_save,\
   ru_RU,<'Ü•´†•‚• ·ÆÂ‡†≠®‚Ï?',0>,\
   en_US,<'Would you like to save?',0>,\
   it_IT,<'Vorresti salvare?',0>,\
   et_EE,<'Kas soovite salvestada?',0>,\
-  es_ES,<'øQuieres guardar?',0>
+  es_ES,<'øQuieres guardar?',0>,\
+  tr_TR,<'Kaydetmek ister misiniz?',0>
 
 lsz s_enter_text_to_find,\
   ru_RU,<'Ç¢•§®‚• ‚•™·‚ §´Ô ØÆ®·™†',0>,\
   en_US,<'Enter text to find',0>,\
   it_IT,<'Inserisci il testo per trovare',0>,\
   et_EE,<'Sisesta otsitav tekst',0>,\
-  es_ES,<'Ingresa el texto a buscar',0>
+  es_ES,<'Ingresa el texto a buscar',0>,\
+  tr_TR,<'Aranacak metni girin',0>
 
 lsz s_enter_text_to_replace,\
   ru_RU,<'Ç¢•§®‚• ‚•™·‚ §´Ô ß†¨•≠Î',0>,\
   en_US,<'Enter text to replace',0>,\
   it_IT,<'Inserisci il testo da sostituire',0>,\
   et_EE,<'Sisesta asendatav tekst',0>,\
-  es_ES,<'Ingresa el texto a reemplazar',0>
+  es_ES,<'Ingresa el texto a reemplazar',0>,\
+  tr_TR,<'Deßiütirilecek metni girin',0>
 
 lsz s_text_not_found,\
   ru_RU,<'ÑÆ·‚®£≠„‚ ™Æ≠•Ê ‰†©´†, ‚•™·‚ ≠• ≠†©§•≠',0>,\
   en_US,<'Reached end of file, text not found',0>,\
   it_IT,<'Raggiunta la fine del file, testo non trovato',0>,\
   et_EE,<'Faili lıpp, teksti ei leitud',0>,\
-  es_ES,<'Se llegÛ al final del archivo, texto no encontrado',0>
+  es_ES,<'Se llegÛ al final del archivo, texto no encontrado',0>,\
+  tr_TR,<'Dosya sonuna ulaüçldç, metin bulunamadç',0>
 
 lszc s_fs_error,b,\
   ru_RU,<'éØ•‡†Ê®Ô ß†¢•‡Ë•≠† „·Ø•Ë≠Æ (0)',0>,\
@@ -432,7 +496,20 @@ lszc s_fs_error,b,\
   es_ES,<'El disco est· lleno (8)',0>,\
   es_ES,<'La tabla FAT est· destruida (9)',0>,\
   es_ES,<'Acceso denegado (10)',0>,\
-  es_ES,<'Error de dispositivo (11)',0>
+  es_ES,<'Error de dispositivo (11)',0>,\
+\
+  tr_TR,<'òülem baüarçyla tamamlandç (0)',0>,\
+  tr_TR,<'',0>,\
+  tr_TR,<'Bu iülev dosya sistemi tarafçndan desteklenmiyor (2)',0>,\
+  tr_TR,<'Bilinmeyen dosya sistemi (3)',0>,\
+  tr_TR,<'',0>,\
+  tr_TR,<'Dosya aáçlamadç (5)',0>,\
+  tr_TR,<'òülem baüarçyla tamamlandç (6)',0>,\
+  tr_TR,<'òüaretái uygulama belleßinin dçüçnda (7)',0>,\
+  tr_TR,<'Disk dolu (8)',0>,\
+  tr_TR,<'FAT tablosu bozuldu (9)',0>,\
+  tr_TR,<'Eriüim reddedildi (10)',0>,\
+  tr_TR,<'Aygçt hatasç (11)',0>
 
 lszc s_appearance,b,\
   ru_RU,'í•™·‚',\
@@ -488,14 +565,26 @@ lszc s_appearance,b,\
   es_ES,'Cadenas',\
   es_ES,'Comentarios',\
   es_ES,'LÌneas modificadas',\
-  es_ES,'LÌneas guardadas'
+  es_ES,'LÌneas guardadas',\
+\
+  tr_TR,'Metin',\
+  tr_TR,'Arka plan',\
+  tr_TR,'Seáim metni',\
+  tr_TR,'Seáim arka planç',\
+  tr_TR,'Semboller',\
+  tr_TR,'Sayçlar',\
+  tr_TR,'Dizgeler',\
+  tr_TR,'Yorumlar',\
+  tr_TR,'Deßiüen satçrlar',\
+  tr_TR,'Kaydedilen satçrlar'
 
 lsz sysfuncs_filename,\
   ru_RU,<'SYSFUNCR.TXT',0>,\
   en_US,<'SYSFUNCS.TXT',0>,\
   it_IT,<'SYSFUNCS.TXT',0>,\
   et_EE,<'SYSFUNCET.TXT',0>,\
-  es_ES,<'SYSFUNCS.TXT',0>
+  es_ES,<'SYSFUNCS.TXT',0>,\
+  tr_TR,<'SYSFUNCS.TXT',0>
 
 sz s_example,'/sys/example.asm'
 sz s_still  ,'still'
