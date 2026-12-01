@@ -66,6 +66,7 @@ include "blkdev/bd_drv.inc"     ; BIOS disks driver
 include "blkdev/rd.inc"         ; ramdisk driver
 include "blkdev/disk.inc"       ; support for plug-n-play disks
 include "blkdev/disk_cache.inc" ; caching for plug-n-play disks
+include "blkdev/rawdisk.inc"    ; SF.81 whole-disk sector I/O (own use)
 
 include "fs/fs_lfn.inc"         ; sysfunction 70
 

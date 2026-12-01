@@ -178,6 +178,7 @@ iglobal
       dd undefined_syscall       ; 78-free
       dd undefined_syscall       ; 79-free
       dd sys_fileSystemUnicode   ; 80-File system interface for different encodings
+      dd syscall_rawdisk         ; 81-whole-disk sector I/O, own use (K20INSTALL)
 
         times 255 - ( ($-servetable2) /4 )  dd undefined_syscall
       dd sys_end                 ; -1-end application
